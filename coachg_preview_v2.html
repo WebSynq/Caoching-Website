@@ -1,0 +1,1767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Coach G — Build a Medicare agency that wins without you. The Conversion OS concept by Web Synq Design." />
+<title>COACHG — Build the Machine | Concept by Web Synq Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+/* =============================================================================
+   COACH G — CONVERSION OS CONCEPT
+   Single-file production landing page. Drop-in deployable.
+   Built by Web Synq Design — Tim Arnold
+   ============================================================================= */
+
+:root {
+  --ink: #0A0A0A;
+  --ink-2: #1A1A1A;
+  --paper: #FAFAF7;
+  --paper-2: #F2F2EC;
+  --rule: #1A1A1A;
+  --muted: #6B6B66;
+  --line: #E5E5E0;
+  --red: #C8102E;
+  --red-deep: #8C0B20;
+  --gold: #FFB81C;
+  --green: #0F5132;
+
+  --display: 'Anton', 'Impact', sans-serif;
+  --body: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --mono: 'IBM Plex Mono', 'Menlo', monospace;
+
+  --container: 1280px;
+  --gutter: clamp(20px, 4vw, 56px);
+
+  --ease: cubic-bezier(.2, .8, .2, 1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  font-family: var(--body);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Magazine paper texture */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .035;
+  z-index: 1;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  position: relative;
+  z-index: 2;
+}
+
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.eyebrow::before {
+  content: '';
+  width: 24px;
+  height: 1px;
+  background: var(--red);
+}
+
+h1, h2, h3, .display {
+  font-family: var(--display);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: .95;
+  text-transform: uppercase;
+}
+
+p { font-size: 16px; line-height: 1.6; color: var(--ink-2); }
+
+/* =============================================================================
+   TOP BAR — Web Synq Design watermark
+   ============================================================================= */
+.topbar {
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .1em;
+  padding: 8px 0;
+  position: relative;
+  z-index: 60;
+}
+.topbar .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.topbar a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+.topbar .pulse {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: var(--red);
+  border-radius: 50%;
+  margin-right: 8px;
+  animation: pulse 1.6s var(--ease) infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: .4; transform: scale(.7); }
+}
+
+/* =============================================================================
+   NAV
+   ============================================================================= */
+.nav {
+  position: sticky;
+  top: 0;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  z-index: 50;
+  backdrop-filter: blur(10px);
+}
+.nav .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+}
+.logo {
+  font-family: var(--display);
+  font-size: 28px;
+  letter-spacing: 0.02em;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.logo .dot {
+  width: 10px;
+  height: 10px;
+  background: var(--red);
+  border-radius: 50%;
+}
+.nav ul {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+.nav ul a {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  position: relative;
+  padding: 6px 0;
+  transition: color .2s var(--ease);
+}
+.nav ul a:hover { color: var(--red); }
+.nav-cta {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 12px 22px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  transition: background .2s var(--ease), transform .2s var(--ease);
+}
+.nav-cta:hover { background: var(--red); transform: translateY(-1px); }
+
+@media (max-width: 900px) {
+  .nav ul { display: none; }
+}
+
+/* =============================================================================
+   HERO
+   ============================================================================= */
+.hero {
+  position: relative;
+  padding: clamp(60px, 9vw, 120px) 0 clamp(40px, 6vw, 80px);
+  background: var(--paper);
+  overflow: hidden;
+  border-bottom: 2px solid var(--ink);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: clamp(32px, 5vw, 80px);
+  align-items: end;
+}
+
+.hero-headline {
+  font-size: clamp(56px, 9.5vw, 148px);
+  line-height: .88;
+  margin-top: 28px;
+  margin-bottom: 24px;
+}
+.hero-headline span.outline {
+  -webkit-text-stroke: 2px var(--ink);
+  color: transparent;
+}
+.hero-headline span.red { color: var(--red); }
+
+.hero-sub {
+  font-size: clamp(16px, 1.6vw, 19px);
+  line-height: 1.5;
+  color: var(--ink-2);
+  max-width: 520px;
+  margin-bottom: 36px;
+  font-weight: 400;
+}
+
+.hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 28px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  transition: all .25s var(--ease);
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary {
+  background: var(--red);
+  color: var(--paper);
+}
+.btn-primary:hover { background: var(--ink); transform: translateY(-2px); }
+.btn-secondary {
+  background: transparent;
+  color: var(--ink);
+  border: 2px solid var(--ink);
+}
+.btn-secondary:hover { background: var(--ink); color: var(--paper); }
+.btn .arrow {
+  display: inline-block;
+  transition: transform .2s var(--ease);
+}
+.btn:hover .arrow { transform: translateX(4px); }
+
+/* Hero portrait (real Chase image) */
+.hero-portrait {
+  position: relative;
+  aspect-ratio: 558 / 922;
+  overflow: hidden;
+  background: var(--ink);
+  border: 2px solid var(--ink);
+}
+.hero-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: contrast(1.05) brightness(0.95);
+}
+.hero-portrait::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 60%, rgba(10,10,10,0.55));
+  pointer-events: none;
+}
+.hero-portrait .caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 24px;
+  color: var(--paper);
+  z-index: 2;
+}
+.hero-portrait .caption .who {
+  font-family: var(--display);
+  font-size: 28px;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+.hero-portrait .caption .what {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-top: 6px;
+}
+.hero-portrait .badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: var(--red);
+  color: var(--paper);
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  padding: 6px 12px;
+  z-index: 2;
+}
+
+/* Hero side card */
+.hero-side {
+  border: 2px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  padding: 32px;
+  position: relative;
+}
+.hero-side .ribbon {
+  position: absolute;
+  top: -14px;
+  left: -2px;
+  background: var(--red);
+  color: var(--paper);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .14em;
+  font-weight: 700;
+  padding: 5px 12px;
+  text-transform: uppercase;
+}
+.hero-side h3 {
+  font-size: 28px;
+  line-height: 1;
+  margin-bottom: 18px;
+  color: var(--paper);
+}
+.hero-side p { color: rgba(250, 250, 247, 0.75); font-size: 14px; margin-bottom: 22px; }
+.hero-side ul { list-style: none; margin-bottom: 22px; }
+.hero-side ul li {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: .04em;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(250,250,247,.12);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(250,250,247,.92);
+}
+.hero-side ul li::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+.hero-side .btn {
+  width: 100%;
+  justify-content: center;
+  background: var(--paper);
+  color: var(--ink);
+}
+.hero-side .btn:hover { background: var(--gold); color: var(--ink); }
+
+@media (max-width: 900px) {
+  .hero-grid { grid-template-columns: 1fr; }
+}
+
+/* =============================================================================
+   CARRIERS WALL — real partner logos, "Trusted By"
+   ============================================================================= */
+.carriers {
+  background: var(--paper);
+  padding: 48px 0;
+  border-bottom: 1px solid var(--line);
+}
+.carriers-eyebrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: center;
+  margin-bottom: 32px;
+}
+.carriers-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+  align-items: center;
+}
+.carriers-grid img {
+  max-height: 56px;
+  width: 100%;
+  object-fit: contain;
+  filter: grayscale(1) opacity(0.65);
+  transition: filter .25s var(--ease);
+}
+.carriers-grid img:hover { filter: grayscale(0) opacity(1); }
+@media (max-width: 700px) {
+  .carriers-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+}
+
+/* =============================================================================
+   DYNASTY BOOK — credibility stamp
+   ============================================================================= */
+.dynasty {
+  background: var(--paper-2);
+  padding: clamp(64px, 8vw, 110px) 0;
+  border-top: 2px solid var(--ink);
+}
+.dynasty-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: clamp(32px, 5vw, 80px);
+  align-items: center;
+}
+.dynasty-img {
+  position: relative;
+}
+.dynasty-img img {
+  width: 100%;
+  max-width: 380px;
+  display: block;
+  filter: drop-shadow(0 30px 50px rgba(0,0,0,0.18));
+}
+.dynasty-content h2 {
+  font-size: clamp(40px, 5.4vw, 72px);
+  line-height: .92;
+  margin-bottom: 20px;
+}
+.dynasty-content h2 .red { color: var(--red); }
+.dynasty-content p {
+  font-size: 17px;
+  line-height: 1.55;
+  margin-bottom: 24px;
+  max-width: 520px;
+}
+.dynasty-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--gold);
+  color: var(--ink);
+  padding: 8px 14px;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+@media (max-width: 800px) {
+  .dynasty-grid { grid-template-columns: 1fr; text-align: left; }
+  .dynasty-img { order: -1; }
+  .dynasty-img img { max-width: 240px; margin: 0 auto; }
+}
+
+/* =============================================================================
+   TEAM HERO PHOTO (in coaches section)
+   ============================================================================= */
+.team-hero {
+  margin-top: 32px;
+  margin-bottom: 48px;
+  position: relative;
+  overflow: hidden;
+  background: var(--ink);
+  aspect-ratio: 1280 / 720;
+  border: 2px solid var(--ink);
+}
+.team-hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Nav logo image */
+.logo-img {
+  height: 28px;
+  width: auto;
+  display: block;
+}
+
+/* =============================================================================
+   STAT STRIP — fills Defect #5 (no above-fold social proof)
+   ============================================================================= */
+.stat-strip {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 32px 0;
+  border-bottom: 1px solid rgba(250,250,247,.1);
+}
+.stat-strip .container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  align-items: center;
+}
+.stat {
+  text-align: left;
+  border-left: 1px solid rgba(250,250,247,.12);
+  padding-left: 20px;
+}
+.stat:first-child { border-left: 0; padding-left: 0; }
+.stat .num {
+  font-family: var(--display);
+  font-size: clamp(38px, 4.5vw, 56px);
+  color: var(--paper);
+  line-height: 1;
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+.stat .num small { font-family: var(--display); font-size: .55em; color: var(--gold); }
+.stat .label {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: rgba(250,250,247,.6);
+  margin-top: 8px;
+}
+@media (max-width: 700px) {
+  .stat-strip .container { grid-template-columns: repeat(2, 1fr); gap: 28px 16px; }
+  .stat { border-left: 0; padding-left: 0; }
+}
+
+/* =============================================================================
+   ICP SEGMENTER — fills Defect #6
+   ============================================================================= */
+.segmenter {
+  padding: clamp(64px, 8vw, 120px) 0;
+  background: var(--paper);
+}
+.section-head { margin-bottom: 48px; max-width: 720px; }
+.section-head h2 {
+  font-size: clamp(40px, 5.6vw, 76px);
+  line-height: .92;
+  margin-top: 16px;
+}
+.section-head p {
+  margin-top: 18px;
+  font-size: 17px;
+  color: var(--muted);
+  max-width: 580px;
+}
+
+.icp-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.icp-card {
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  padding: 32px 28px 28px;
+  position: relative;
+  transition: all .25s var(--ease);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
+.icp-card:hover {
+  background: var(--ink);
+  color: var(--paper);
+  transform: translateY(-4px);
+}
+.icp-card:hover .icp-num { color: var(--red); }
+.icp-card:hover .icp-cta { color: var(--gold); }
+.icp-card:hover p { color: rgba(250,250,247,.8); }
+
+.icp-num {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--red);
+  letter-spacing: .14em;
+  margin-bottom: 24px;
+}
+.icp-card h3 {
+  font-size: clamp(28px, 3vw, 40px);
+  line-height: .98;
+  margin-bottom: 14px;
+}
+.icp-card p {
+  font-size: 14.5px;
+  line-height: 1.5;
+  margin-bottom: 28px;
+  flex: 1;
+}
+.icp-cta {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-top: 1px solid currentColor;
+  padding-top: 18px;
+}
+
+@media (max-width: 800px) {
+  .icp-grid { grid-template-columns: 1fr; }
+}
+
+/* =============================================================================
+   PILLARS — Optimize. Amplify. Scale.
+   ============================================================================= */
+.pillars {
+  background: var(--ink);
+  color: var(--paper);
+  padding: clamp(72px, 10vw, 140px) 0;
+  position: relative;
+  overflow: hidden;
+}
+.pillars::before {
+  content: 'OPTIMIZE / AMPLIFY / SCALE';
+  position: absolute;
+  font-family: var(--display);
+  font-size: clamp(120px, 18vw, 320px);
+  color: rgba(250,250,247,.025);
+  white-space: nowrap;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  letter-spacing: -0.02em;
+  pointer-events: none;
+}
+.pillars .section-head h2 { color: var(--paper); }
+.pillars .section-head p { color: rgba(250,250,247,.7); }
+
+.pillar-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  margin-top: 56px;
+  position: relative;
+  z-index: 2;
+}
+.pillar {
+  background: var(--paper);
+  color: var(--ink);
+  padding: 40px 32px;
+  position: relative;
+  transition: transform .3s var(--ease);
+}
+.pillar:nth-child(2) { transform: translateY(28px); }
+.pillar:nth-child(3) { transform: translateY(56px); }
+.pillar:hover { transform: translateY(-4px) !important; }
+
+.pillar-tag {
+  display: inline-block;
+  background: var(--red);
+  color: var(--paper);
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  padding: 4px 10px;
+  margin-bottom: 24px;
+}
+.pillar h3 {
+  font-size: clamp(36px, 4vw, 52px);
+  line-height: .95;
+  margin-bottom: 16px;
+}
+.pillar p {
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--ink-2);
+  margin-bottom: 24px;
+  min-height: 80px;
+}
+.pillar .metric {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.pillar .metric strong {
+  font-family: var(--display);
+  font-size: 22px;
+  color: var(--ink);
+  letter-spacing: .01em;
+  display: block;
+  margin-top: 4px;
+  text-transform: none;
+}
+
+@media (max-width: 900px) {
+  .pillar-grid { grid-template-columns: 1fr; }
+  .pillar:nth-child(2), .pillar:nth-child(3) { transform: none; }
+}
+
+/* =============================================================================
+   THE COACHES — proof of expertise
+   ============================================================================= */
+.coaches {
+  background: var(--paper-2);
+  padding: clamp(64px, 8vw, 120px) 0;
+  border-bottom: 2px solid var(--ink);
+}
+.coaches-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  margin-top: 48px;
+}
+.coach {
+  background: var(--paper);
+  padding: 28px 24px;
+  border: 1px solid var(--line);
+  position: relative;
+  overflow: hidden;
+  transition: all .25s var(--ease);
+}
+.coach::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background: var(--red);
+  transition: width .35s var(--ease);
+}
+.coach:hover::after { width: 100%; }
+.coach:hover { background: var(--ink); color: var(--paper); }
+.coach:hover .coach-role { color: var(--gold); }
+.coach:hover .coach-tag { color: rgba(250,250,247,.6); }
+
+.coach-tag {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .14em;
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+.coach h4 {
+  font-family: var(--display);
+  font-size: 26px;
+  line-height: 1;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+.coach-role {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--red);
+  margin-bottom: 14px;
+}
+.coach p {
+  font-size: 13px;
+  line-height: 1.5;
+  color: inherit;
+  opacity: .85;
+}
+
+@media (max-width: 900px) {
+  .coaches-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 500px) {
+  .coaches-grid { grid-template-columns: 1fr; }
+}
+
+/* =============================================================================
+   PRICING — fills Defects #1 + #2
+   ============================================================================= */
+.pricing {
+  padding: clamp(72px, 10vw, 140px) 0;
+  background: var(--paper);
+}
+.pricing-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  margin-top: 56px;
+  border: 2px solid var(--ink);
+}
+.tier {
+  padding: 48px 40px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.tier.tier-pro {
+  background: var(--ink);
+  color: var(--paper);
+}
+.tier.tier-pro::before {
+  content: 'CHAMPIONSHIP TIER';
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: var(--red);
+  color: var(--paper);
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  padding: 6px 14px;
+}
+.tier-name {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--red);
+  margin-bottom: 14px;
+}
+.tier h3 {
+  font-size: clamp(36px, 4vw, 52px);
+  line-height: .95;
+  margin-bottom: 16px;
+}
+.tier-pitch {
+  font-size: 15px;
+  line-height: 1.55;
+  margin-bottom: 28px;
+  min-height: 60px;
+}
+.tier-pro .tier-pitch { color: rgba(250,250,247,.8); }
+
+.tier-price {
+  font-family: var(--display);
+  font-size: 56px;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.tier-price small { font-size: 16px; opacity: .6; }
+.tier-pricenote {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 32px;
+}
+.tier-pro .tier-pricenote { color: rgba(250,250,247,.55); }
+
+.tier ul {
+  list-style: none;
+  margin-bottom: 32px;
+  flex: 1;
+}
+.tier ul li {
+  display: flex;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.tier-pro ul li { border-color: rgba(250,250,247,.12); }
+.tier ul li:last-child { border-bottom: 1px solid var(--line); }
+.tier-pro ul li:last-child { border-color: rgba(250,250,247,.12); }
+.tier ul li svg { flex-shrink: 0; margin-top: 2px; }
+
+.tier .btn {
+  width: 100%;
+  justify-content: center;
+}
+
+@media (max-width: 900px) {
+  .pricing-grid { grid-template-columns: 1fr; }
+}
+
+/* =============================================================================
+   TESTIMONIALS — fills Defect #1
+   ============================================================================= */
+.testimonials {
+  padding: clamp(72px, 10vw, 140px) 0;
+  background: var(--paper-2);
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+}
+.t-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 56px;
+}
+.t-card {
+  background: var(--paper);
+  padding: 32px 28px;
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+.t-card.featured {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+  grid-row: span 2;
+}
+.t-stars {
+  display: flex;
+  gap: 2px;
+  margin-bottom: 18px;
+}
+.t-stars svg { width: 14px; height: 14px; fill: var(--gold); }
+
+.t-quote {
+  font-size: 16px;
+  line-height: 1.55;
+  margin-bottom: 28px;
+  flex: 1;
+  font-weight: 400;
+}
+.t-card.featured .t-quote {
+  font-size: 22px;
+  line-height: 1.4;
+  font-family: var(--display);
+  text-transform: none;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.t-meta {
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: .04em;
+}
+.t-card.featured .t-meta { border-color: rgba(250,250,247,.18); }
+.t-meta strong { display: block; font-weight: 700; margin-bottom: 4px; font-family: var(--body); font-size: 14px; }
+.t-meta span { color: var(--muted); }
+.t-card.featured .t-meta span { color: rgba(250,250,247,.55); }
+
+@media (max-width: 900px) {
+  .t-grid { grid-template-columns: 1fr; }
+  .t-card.featured { grid-row: auto; }
+}
+
+/* =============================================================================
+   QUIZ CTA — fills Defect #7
+   ============================================================================= */
+.quiz {
+  background: var(--ink);
+  color: var(--paper);
+  padding: clamp(72px, 10vw, 120px) 0;
+  position: relative;
+  overflow: hidden;
+}
+.quiz::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(45deg,
+      transparent 0 30px,
+      rgba(200, 16, 46, .04) 30px 60px);
+  pointer-events: none;
+}
+.quiz-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: clamp(40px, 6vw, 80px);
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+.quiz h2 {
+  font-size: clamp(44px, 6vw, 88px);
+  line-height: .92;
+  color: var(--paper);
+  margin-bottom: 24px;
+}
+.quiz h2 em {
+  font-style: normal;
+  color: var(--red);
+}
+.quiz p {
+  font-size: 17px;
+  color: rgba(250,250,247,.78);
+  max-width: 480px;
+  margin-bottom: 32px;
+}
+.quiz-card {
+  background: var(--paper);
+  color: var(--ink);
+  padding: 40px;
+  border-left: 6px solid var(--red);
+}
+.quiz-card .eyebrow { color: var(--red); }
+.quiz-card .eyebrow::before { background: var(--ink); }
+.quiz-card h3 {
+  font-size: 36px;
+  line-height: 1;
+  margin-top: 12px;
+  margin-bottom: 20px;
+}
+.quiz-q-list {
+  list-style: none;
+  margin-bottom: 28px;
+}
+.quiz-q-list li {
+  font-family: var(--mono);
+  font-size: 13px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  gap: 14px;
+  color: var(--ink-2);
+}
+.quiz-q-list li::before {
+  counter-increment: quiz;
+  content: counter(quiz, decimal-leading-zero);
+  color: var(--red);
+  font-weight: 700;
+}
+.quiz-q-list { counter-reset: quiz; }
+
+@media (max-width: 900px) {
+  .quiz-grid { grid-template-columns: 1fr; }
+}
+
+/* =============================================================================
+   FINAL CTA
+   ============================================================================= */
+.finalcta {
+  padding: clamp(72px, 10vw, 140px) 0;
+  background: var(--paper);
+  text-align: center;
+}
+.finalcta h2 {
+  font-size: clamp(56px, 9vw, 144px);
+  line-height: .9;
+  margin-bottom: 28px;
+}
+.finalcta h2 .red { color: var(--red); }
+.finalcta p {
+  font-size: 18px;
+  color: var(--muted);
+  max-width: 560px;
+  margin: 0 auto 36px;
+}
+
+/* =============================================================================
+   FOOTER
+   ============================================================================= */
+.footer {
+  background: var(--ink);
+  color: rgba(250,250,247,.7);
+  padding: 56px 0 32px;
+  font-size: 13px;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 48px;
+}
+.footer .logo { color: var(--paper); margin-bottom: 16px; }
+.footer p { color: rgba(250,250,247,.6); font-size: 13px; max-width: 320px; }
+.footer h5 {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--paper);
+  margin-bottom: 16px;
+  font-weight: 700;
+}
+.footer ul { list-style: none; }
+.footer ul li { padding: 6px 0; }
+.footer ul li a:hover { color: var(--gold); }
+.footer-base {
+  border-top: 1px solid rgba(250,250,247,.12);
+  padding-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .08em;
+  color: rgba(250,250,247,.45);
+}
+.footer-base .built {
+  color: var(--gold);
+}
+@media (max-width: 800px) {
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+}
+
+/* =============================================================================
+   MODAL — quiz teaser
+   ============================================================================= */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(10,10,10,.85);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 20px;
+  animation: fade .2s var(--ease);
+}
+.modal-backdrop.open { display: flex; }
+@keyframes fade { from { opacity: 0; } }
+
+.modal {
+  background: var(--paper);
+  max-width: 520px;
+  width: 100%;
+  padding: 40px;
+  border: 2px solid var(--ink);
+  position: relative;
+  animation: rise .35s var(--ease);
+}
+@keyframes rise {
+  from { transform: translateY(20px); opacity: 0; }
+}
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--ink);
+  transition: all .2s var(--ease);
+}
+.modal-close:hover { background: var(--ink); color: var(--paper); }
+.modal h3 {
+  font-size: 36px;
+  line-height: 1;
+  margin: 14px 0 16px;
+}
+.modal p { margin-bottom: 24px; }
+.modal-form { display: flex; flex-direction: column; gap: 12px; }
+.modal-form input {
+  padding: 14px 16px;
+  border: 1.5px solid var(--ink);
+  font-family: var(--body);
+  font-size: 15px;
+  background: var(--paper);
+}
+.modal-form input:focus { outline: 2px solid var(--red); outline-offset: 1px; }
+.modal-form button {
+  background: var(--red);
+  color: var(--paper);
+  padding: 16px;
+  font-size: 13px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  font-weight: 700;
+  transition: background .2s var(--ease);
+}
+.modal-form button:hover { background: var(--ink); }
+.modal-note {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .04em;
+  color: var(--muted);
+  margin-top: 12px;
+}
+
+/* =============================================================================
+   REVEAL ANIMATIONS
+   ============================================================================= */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity .7s var(--ease), transform .7s var(--ease);
+}
+.reveal.in { opacity: 1; transform: translateY(0); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- =============================================================================
+     TOP BAR — Web Synq Design watermark
+     ============================================================================ -->
+<div class="topbar">
+  <div class="container">
+    <div><span class="pulse"></span>CONCEPT BUILD — NOT LIVE — PROPOSED CONVERSION OS</div>
+    <div>BUILT BY <a href="https://websynqdesign.com" target="_blank" rel="noopener">WEB SYNQ DESIGN</a></div>
+  </div>
+</div>
+
+<!-- =============================================================================
+     NAV
+     ============================================================================ -->
+<nav class="nav">
+  <div class="container">
+    <a href="#" class="logo">
+      <img src="https://kajabi-storefronts-production.kajabi-cdn.com/kajabi-storefronts-production/file-uploads/themes/2157162160/settings_images/d144e5-20bd-eb13-18d7-836e18f41a28_Coach_G_Logo_600_x_300_px_600_x_200_px_.png" alt="CoachG" class="logo-img" style="filter: invert(1);">
+    </a>
+    <ul>
+      <li><a href="#paths">Find Your Path</a></li>
+      <li><a href="#framework">Framework</a></li>
+      <li><a href="#coaches">Coaches</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#proof">Wins</a></li>
+    </ul>
+    <a href="#cta" class="nav-cta">Book a Call</a>
+  </div>
+</nav>
+
+<!-- =============================================================================
+     HERO
+     ============================================================================ -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-left reveal">
+        <span class="eyebrow">For Medicare Agents &amp; Agency Owners</span>
+        <h1 class="hero-headline">
+          Build the<br>
+          <span class="red">Machine</span><br>
+          <span class="outline">Not the Job.</span>
+        </h1>
+        <p class="hero-sub">
+          Most agents don't have a business — they have a high-paying job. If your revenue stops when you stop selling, you haven't scaled. You've built a ceiling. We install the framework that turns personal production into a predictable 7- and 8-figure machine.
+        </p>
+        <div class="hero-ctas">
+          <a href="#cta" class="btn btn-primary">
+            Book a Strategy Call
+            <span class="arrow">→</span>
+          </a>
+          <a href="#" class="btn btn-secondary" id="open-quiz">
+            Take the 60-Second Audit
+          </a>
+        </div>
+      </div>
+
+      <aside class="reveal">
+        <div class="hero-portrait">
+          <span class="badge">FOUNDER</span>
+          <img src="https://kajabi-storefronts-production.kajabi-cdn.com/kajabi-storefronts-production/file-uploads/themes/2157162160/settings_images/a34b66-1f8-62e0-68be-40126e8dbffe_fc765b7a-52e3-4827-b222-1b1eccd32ab6.png" alt="Chase Gruening speaking at The Coach's Retreat">
+          <div class="caption">
+            <div class="who">Chase Gruening</div>
+            <div class="what">Founder · Author of Dynasty</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================================================
+     STAT STRIP — fixes Defect #5
+     ============================================================================ -->
+<section class="stat-strip">
+  <div class="container">
+    <div class="stat">
+      <div class="num">$1,500<small>+</small></div>
+      <div class="label">Avg Revenue / Client</div>
+    </div>
+    <div class="stat">
+      <div class="num">1,000<small>+</small></div>
+      <div class="label">High-Intent Leads / Wk</div>
+    </div>
+    <div class="stat">
+      <div class="num">7-8<small>fig</small></div>
+      <div class="label">Agencies Built On The Framework</div>
+    </div>
+    <div class="stat">
+      <div class="num">#1</div>
+      <div class="label">Amazon Best Seller — Dynasty</div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================================================
+     CARRIERS WALL — real partner credibility
+     ============================================================================ -->
+<section class="carriers">
+  <div class="container">
+    <div class="carriers-eyebrow">— Trusted Carrier Partners —</div>
+    <div class="carriers-grid">
+      <img src="https://kajabi-storefronts-production.kajabi-cdn.com/kajabi-storefronts-production/file-uploads/themes/2157162160/settings_images/c88b40-a48-f61-0f2c-5542a3a1b2b_Screenshot_2026-04-06_at_4.16.36_PM.png" alt="Aetna">
+      <img src="https://kajabi-storefronts-production.kajabi-cdn.com/kajabi-storefronts-production/file-uploads/themes/2157162160/settings_images/53c6d3d-806f-071e-e778-5a8f65a86e6_62cd97cacc3354a62ba2d881_d6b3b31734ee12cf6ac3e2e69f97c27e_SILAClogo.png" alt="SILAC Insurance">
+      <img src="https://kajabi-storefronts-production.kajabi-cdn.com/kajabi-storefronts-production/file-uploads/themes/2157162160/settings_images/72a82c-48c7-f72-56fe-0b2602730cf4_1da1d4cb-9f1c-40d6-93ed-083e80ef86e0.jpg" alt="Wellabe">
+      <img src="https://kajabi-storefronts-production.kajabi-cdn.com/kajabi-storefronts-production/file-uploads/themes/2157162160/settings_images/b6ecd0b-25-f3ba-638e-84f88ab54f5_LBIG_Logo_tag_2_.png" alt="Liberty Bankers Insurance Group">
+    </div>
+  </div>
+</section>
+
+<!-- =============================================================================
+     ICP SEGMENTER — fixes Defect #6
+     ============================================================================ -->
+<section class="segmenter" id="paths">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Find Your Path</span>
+      <h2>Three Players.<br>One Locker&nbsp;Room.</h2>
+      <p>You're either a rookie learning the game, a top producer hitting a ceiling, or an owner ready to build something that wins without you. Tell us where you are — we'll show you the right play.</p>
+    </div>
+
+    <div class="icp-grid">
+      <div class="icp-card reveal">
+        <div class="icp-num">PATH 01 / ROOKIE</div>
+        <h3>I'm a New&nbsp;Agent</h3>
+        <p>You're licensed, hungry, and tired of leads that don't close. You need a real system — not another script. We'll show you the appointment flow that turned solo agents into top producers.</p>
+        <span class="icp-cta">Start Rookie Season →</span>
+      </div>
+
+      <div class="icp-card reveal" style="transition-delay: .08s">
+        <div class="icp-num">PATH 02 / PRODUCER</div>
+        <h3>I'm a Top Producer</h3>
+        <p>You can sell. You're hitting a personal ceiling. The next move isn't more hours — it's leverage. Cross-sell plays, retention systems, and the structure to multiply revenue per client.</p>
+        <span class="icp-cta">Run Two-Point Plays →</span>
+      </div>
+
+      <div class="icp-card reveal" style="transition-delay: .16s">
+        <div class="icp-num">PATH 03 / OWNER</div>
+        <h3>I Own an Agency</h3>
+        <p>You've built a team, but the engine still runs on you. Time to install the systems that produce predictable lead flow, train new agents, and run your business when you're not in it.</p>
+        <span class="icp-cta">Enter The Coach's Office →</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================================================
+     PILLARS — Optimize. Amplify. Scale.
+     ============================================================================ -->
+<section class="pillars" id="framework">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow" style="color: var(--gold);">The Framework</span>
+      <h2>Optimize.<br>Amplify.<br>Scale.</h2>
+      <p>Three pillars. Run them in order. They're the only difference between agents who plateau and agencies that scale past eight figures.</p>
+    </div>
+
+    <div class="pillar-grid">
+      <div class="pillar reveal">
+        <span class="pillar-tag">01 / OPTIMIZE</span>
+        <h3>Sharpen the Sales Floor</h3>
+        <p>The literal scripts, appointment flow, and cross-sell plays that take revenue-per-client from baseline to championship.</p>
+        <div class="metric">
+          Average revenue per client
+          <strong>$1,500+</strong>
+        </div>
+      </div>
+
+      <div class="pillar reveal" style="transition-delay: .12s">
+        <span class="pillar-tag">02 / AMPLIFY</span>
+        <h3>Stop Hunting. Start Attracting.</h3>
+        <p>The exact mechanics that produce thousands of high-intent leads weekly. Paid ads, funnels, webinars, automation — all working as one system.</p>
+        <div class="metric">
+          High-intent leads per week
+          <strong>1,000+</strong>
+        </div>
+      </div>
+
+      <div class="pillar reveal" style="transition-delay: .24s">
+        <span class="pillar-tag">03 / SCALE</span>
+        <h3>Build a Team That Wins</h3>
+        <p>Move from top producer to agency owner. Install hiring, onboarding, leadership, and culture systems that make the business run without you.</p>
+        <div class="metric">
+          Time freed per week
+          <strong>20+ hrs</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================================================
+     COACHES
+     ============================================================================ -->
+<section class="coaches" id="coaches">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Built By Operators</span>
+      <h2>Not Coached.<br>Captained.</h2>
+      <p>Every play in the program was run, tested, and proven inside Gruening Health &amp; Wealth — a multi-seven-figure agency under the Integrity Marketing Group umbrella.</p>
+    </div>
+
+    <div class="team-hero reveal">
+      <img src="https://kajabi-storefronts-production.kajabi-cdn.com/kajabi-storefronts-production/file-uploads/themes/2157162160/settings_images/8e6ef-c4d-d3de-e0b-0818e527823_99156a5d-0951-480e-be7b-6ae830081ea6.png" alt="The CoachG Coaching Staff: Matt Monacelli, Chris Hunt, Chase Gruening, Emily Gruening, Travis Goveia">
+    </div>
+
+    <div class="coaches-grid">
+      <div class="coach reveal">
+        <div class="coach-tag">HEAD COACH</div>
+        <h4>Chase Gruening</h4>
+        <div class="coach-role">Founder &amp; CEO</div>
+        <p>Former D1 football coach turned multi-seven-figure agency owner. Co-author of <em>Dynasty</em>, the #1 Amazon Best Seller in insurance leadership.</p>
+      </div>
+      <div class="coach reveal" style="transition-delay: .08s">
+        <div class="coach-tag">OFFENSIVE COORD.</div>
+        <h4>Matt Monacelli</h4>
+        <div class="coach-role">Amplify Lead</div>
+        <p>Owns the lead generation engine. Paid media, funnels, webinars, automation. Where attention becomes appointments.</p>
+      </div>
+      <div class="coach reveal" style="transition-delay: .16s">
+        <div class="coach-tag">SPECIAL TEAMS</div>
+        <h4>Chris Hunt</h4>
+        <div class="coach-role">Director of Business Development</div>
+        <p>Builds the relationships and partnerships that scale the program. Where strategy meets execution.</p>
+      </div>
+      <div class="coach reveal" style="transition-delay: .24s">
+        <div class="coach-tag">DEFENSIVE COORD.</div>
+        <h4>Travis Goveia</h4>
+        <div class="coach-role">National Sales Director</div>
+        <p>Trains the team that closes the leads. Process, accountability, and the fundamentals that win every quarter.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================================================
+     PRICING — fixes Defects #1 + #2
+     ============================================================================ -->
+<section class="pricing" id="pricing">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Choose Your Game Plan</span>
+      <h2>Two Tiers.<br>Both Built to&nbsp;Win.</h2>
+      <p>Start where you are. The Playbook is the foundation. The Coach's Office is the full residency. Both produce results — the difference is how fast and how far.</p>
+    </div>
+
+    <div class="pricing-grid reveal">
+      <div class="tier">
+        <span class="tier-name">The Playbook</span>
+        <h3>Run the&nbsp;Plays.</h3>
+        <p class="tier-pitch">For agents and producers ready to install proven appointment flow and cross-sell systems — without losing their edge.</p>
+        <div class="tier-price">$<span data-anchor>—</span><small>/mo</small></div>
+        <div class="tier-pricenote">Pricing on Strategy Call</div>
+        <ul>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8l4 4 8-9" stroke="#0F5132" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Full curriculum: sales, appointment flow, cross-sell
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8l4 4 8-9" stroke="#0F5132" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            On-demand video playbooks
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8l4 4 8-9" stroke="#0F5132" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Cross-sell scripts &amp; objection plays
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8l4 4 8-9" stroke="#0F5132" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Halftime weekly newsletter
+          </li>
+        </ul>
+        <a href="#cta" class="btn btn-secondary">Start with the Playbook <span class="arrow">→</span></a>
+      </div>
+
+      <div class="tier tier-pro">
+        <span class="tier-name">The Coach's Office</span>
+        <h3>Build the&nbsp;Machine.</h3>
+        <p class="tier-pitch">For agency owners ready to install lead generation, brand, automation, and a team that wins without you.</p>
+        <div class="tier-price">$<span data-anchor>—</span><small>/mo</small></div>
+        <div class="tier-pricenote">Pricing on Strategy Call</div>
+        <ul>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8l4 4 8-9" stroke="#FFB81C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Everything in The Playbook
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8l4 4 8-9" stroke="#FFB81C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            White-labeled funnel system (Medicare leads at scale)
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8l4 4 8-9" stroke="#FFB81C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Weekly live coaching with Chase &amp; senior coaches
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8l4 4 8-9" stroke="#FFB81C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Locker-room community of agency owners
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8l4 4 8-9" stroke="#FFB81C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Hiring, onboarding &amp; leadership systems
+          </li>
+        </ul>
+        <a href="#cta" class="btn btn-primary">Apply for The Coach's Office <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================================================
+     TESTIMONIALS — fixes Defect #1
+     ============================================================================ -->
+<section class="testimonials" id="proof">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Wins on the Field</span>
+      <h2>Receipts.<br>Not Promises.</h2>
+      <p>Real agency owners. Real numbers. Real game film. <em>Note: replace with verified client testimonials before launch.</em></p>
+    </div>
+
+    <div class="t-grid">
+      <div class="t-card featured reveal">
+        <div class="t-stars">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z"/></svg>
+        </div>
+        <p class="t-quote">
+          "I went from working in the business 60 hours a week to leading from the sidelines. Six new agents on the team, lead flow on autopilot, and our cross-sell numbers tripled. This isn't a course. It's a transplant."
+        </p>
+        <div class="t-meta">
+          <strong>[Agency Owner Name]</strong>
+          <span>Multi-state Medicare agency · The Coach's Office</span>
+        </div>
+      </div>
+
+      <div class="t-card reveal">
+        <div class="t-stars">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z"/></svg>
+        </div>
+        <p class="t-quote">
+          "I was a top producer hitting a wall. Cross-sell plays alone added five figures a month per client. The Playbook paid for itself in three weeks."
+        </p>
+        <div class="t-meta">
+          <strong>[Producer Name]</strong>
+          <span>Top Producer · The Playbook</span>
+        </div>
+      </div>
+
+      <div class="t-card reveal">
+        <div class="t-stars">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z"/></svg>
+        </div>
+        <p class="t-quote">
+          "First week I had real lead flow. First month I knew my cost-per-enrolled. First quarter I hired my second agent. The framework works."
+        </p>
+        <div class="t-meta">
+          <strong>[New Agent Name]</strong>
+          <span>Rookie Year · Coach's Office</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================================================
+     DYNASTY BOOK — credibility stamp
+     ============================================================================ -->
+<section class="dynasty">
+  <div class="container">
+    <div class="dynasty-grid">
+      <div class="dynasty-img reveal">
+        <img src="https://kajabi-storefronts-production.kajabi-cdn.com/kajabi-storefronts-production/file-uploads/themes/2157162160/settings_images/4867574-eade-2bdf-1b4-cb2a018dadd_7_2_.png" alt="Dynasty: Building a Championship Insurance Team — by Chase &amp; Emily Gruening">
+      </div>
+      <div class="dynasty-content reveal" style="transition-delay: .1s">
+        <span class="dynasty-stamp">⭐ #1 Amazon Best Seller</span>
+        <h2>Read the<br><span class="red">Playbook.</span></h2>
+        <p>Co-authored by Chase &amp; Emily Gruening, <em>Dynasty: Building a Championship Insurance Team</em> is the foundational text behind everything we coach. It's the field guide for every agent who wants to stop running plays and start building a roster.</p>
+        <p style="font-family: var(--mono); font-size: 13px; color: var(--muted); letter-spacing: .04em;">Available on Amazon. Free digital edition for newsletter subscribers.</p>
+        <div style="margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap;">
+          <a href="#" class="btn btn-primary">Get the Book <span class="arrow">→</span></a>
+          <a href="#" class="btn btn-secondary">Free Digital Copy</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================================================
+     QUIZ CTA — fixes Defect #7
+     ============================================================================ -->
+<section class="quiz">
+  <div class="container">
+    <div class="quiz-grid">
+      <div class="reveal">
+        <span class="eyebrow" style="color: var(--gold);">The 60-Second Audit</span>
+        <h2>Find the<br>One Thing<br>Holding You <em>Back.</em></h2>
+        <p>Six questions. Sixty seconds. We'll diagnose your single biggest agency bottleneck — Lead Trap, Revenue Trap, or Founder Trap — and send you the play to fix it.</p>
+        <a href="#" class="btn btn-primary" id="open-quiz-2">Take the Audit <span class="arrow">→</span></a>
+      </div>
+
+      <div class="quiz-card reveal" style="transition-delay: .1s">
+        <span class="eyebrow">What You'll Learn</span>
+        <h3>Where Your Revenue Is&nbsp;Leaking.</h3>
+        <ol class="quiz-q-list">
+          <li>What's your average revenue per client?</li>
+          <li>How many leads are you getting per week?</li>
+          <li>What's your show rate on booked calls?</li>
+          <li>How much time do you spend in production?</li>
+          <li>How many active agents on your team?</li>
+          <li>What stops you from doubling next quarter?</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================================================
+     FINAL CTA
+     ============================================================================ -->
+<section class="finalcta" id="cta">
+  <div class="container">
+    <div class="reveal">
+      <span class="eyebrow">Ready to Run the Play?</span>
+      <h2>Stop Selling.<br><span class="red">Start Scaling.</span></h2>
+      <p>Book a 30-minute strategy call with the CoachG team. We'll diagnose, prescribe, and tell you straight — whether we're the right fit, or whether you should go run your current playbook for another quarter.</p>
+      <a href="#" class="btn btn-primary">Book a Strategy Call <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================================================
+     FOOTER
+     ============================================================================ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="logo" style="margin-bottom: 16px;">
+          <img src="https://kajabi-storefronts-production.kajabi-cdn.com/kajabi-storefronts-production/file-uploads/themes/2157162160/settings_images/d144e5-20bd-eb13-18d7-836e18f41a28_Coach_G_Logo_600_x_300_px_600_x_200_px_.png" alt="CoachG" style="height: 36px; width: auto; display: block;">
+        </div>
+        <p>Where producers become playmakers — and leaders become legends. The training, systems, and coaching behind championship-level Medicare agencies.</p>
+      </div>
+      <div>
+        <h5>Programs</h5>
+        <ul>
+          <li><a href="#pricing">The Playbook</a></li>
+          <li><a href="#pricing">The Coach's Office</a></li>
+          <li><a href="#">Dynasty (Free Book)</a></li>
+          <li><a href="#">Live Events</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Resources</h5>
+        <ul>
+          <li><a href="#">Halftime Newsletter</a></li>
+          <li><a href="#">The Podcast</a></li>
+          <li><a href="#">Get Contracted</a></li>
+          <li><a href="#">Speaker Bookings</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#coaches">Meet the Coaches</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-base">
+      <div>© 2026 COACHG · Gruening Health &amp; Wealth · Powered by Integrity</div>
+      <div class="built">Concept &amp; build by <a href="https://websynqdesign.com" style="color: var(--gold); text-decoration: underline;">Web Synq Design</a></div>
+    </div>
+  </div>
+</footer>
+
+<!-- =============================================================================
+     QUIZ MODAL
+     ============================================================================ -->
+<div class="modal-backdrop" id="modal">
+  <div class="modal">
+    <button class="modal-close" id="modal-close" aria-label="Close">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+        <path d="M1 1L13 13M13 1L1 13" stroke="currentColor" stroke-width="1.5"/>
+      </svg>
+    </button>
+    <span class="eyebrow">The 60-Second Audit</span>
+    <h3>Diagnose Your<br>Bottleneck.</h3>
+    <p>Drop your email and we'll send you the diagnostic right now — no webinar, no call, no fluff. Just the play that fixes your #1 problem.</p>
+    <form class="modal-form" onsubmit="event.preventDefault(); alert('In production this hands off to GHL → segments by quiz answers → triggers ICP-specific nurture. Demo only.');">
+      <input type="text" placeholder="First name" required>
+      <input type="email" placeholder="Email address" required>
+      <button type="submit">Send Me the Audit →</button>
+    </form>
+    <div class="modal-note">No spam. No sales calls unless you book one. Unsubscribe in one click.</div>
+  </div>
+</div>
+
+<!-- =============================================================================
+     JS
+     ============================================================================ -->
+<script>
+(function() {
+  // Reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Modal
+  const modal = document.getElementById('modal');
+  const open1 = document.getElementById('open-quiz');
+  const open2 = document.getElementById('open-quiz-2');
+  const close = document.getElementById('modal-close');
+
+  const openModal = (e) => { e.preventDefault(); modal.classList.add('open'); };
+  const closeModal = () => modal.classList.remove('open');
+
+  if (open1) open1.addEventListener('click', openModal);
+  if (open2) open2.addEventListener('click', openModal);
+  if (close) close.addEventListener('click', closeModal);
+
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeModal();
+  });
+})();
+</script>
+
+</body>
+</html>
